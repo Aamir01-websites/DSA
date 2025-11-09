@@ -1,16 +1,16 @@
-lst = [15,4,20,8,17,451,548]
+lst = [1,4, 8, 15, 17, 20, 451, 548]
 sorted_lst = sorted(lst)
+
+low=0
+high=len(sorted_lst)-1
 
 print("Hi I'm BST not BTS , B S T created by Aamir")
 print('\nI guess the number which you think in your mind')
 print("\nBut I need your help by answering just Yes or No for my questions\n")
 
-while True:
-    if len(sorted_lst)>2:
-        print(f'Is it {sorted_lst[-2]} ?')
-    else:
-        print(f'It is {sorted_lst[0]}')
-        break
+while low<=high:
+    mid = (low+high)//2
+    print(f'Is it {sorted_lst[mid]}')
 
     yN = input('y/n : ')
     if yN.lower()=='y':
@@ -19,9 +19,7 @@ while True:
     print("is it lower (y/n) : ",end='')
     lH = input()
 
-    if lH.lower() == 'n':
-        print(f'It is {max(sorted_lst)}')
-        break
+    if lH.lower() == 'y':
+        high=mid-1
     else:
-        sorted_lst.remove(sorted_lst[-2])
-        sorted_lst.remove(max(sorted_lst))
+        low=mid+1
