@@ -1,5 +1,5 @@
 def dfs(graph,start,visited):
-    visited.append(start)
+    visited.add(start)
     for neighbour in graph[start]:
         if neighbour not in visited:
             dfs(graph,neighbour,visited)
@@ -12,7 +12,7 @@ graph={
     '5':[]
 }
 
-visited=[]
+visited=set()
 
 dfs(graph,'1',visited)
 
